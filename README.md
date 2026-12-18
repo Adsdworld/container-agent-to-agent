@@ -208,6 +208,15 @@ python3 -m unittest discover -s tests -v   # the OIDC tests are skipped without 
 A2A_DATA_DIR=./data python3 app/bridge.py
 ```
 
+## Ecosystem
+
+Part of a set of containers around [container-agent-claude](https://github.com/Adsdworld/container-agent-claude),
+which runs Claude Code as an autonomous agent in a Docker container or on Kubernetes:
+
+- [container-browser](https://github.com/Adsdworld/container-browser): a browser the agent drives, with a profile a person signs in to once
+- [container-firewall](https://github.com/Adsdworld/container-firewall): restricts the network of the agent's container
+- [container-backup](https://github.com/Adsdworld/container-backup): keeps a versioned copy of the agent's folders, out of its reach
+
 ## License
 
 [Apache-2.0](LICENSE)
