@@ -17,6 +17,7 @@ import json
 import logging
 import os
 import re
+import signal
 import threading
 import time
 import urllib.request
@@ -787,7 +788,16 @@ def serve(config=None):
     log.info("A2A bridge %s on :%d, inbox %s, auth %s", VERSION, config.port, config.inbox,
              ", ".join(filter(None, [f"oidc {config.oidc_issuer}" if config.oidc_issuer else "",
                                      "static token" if config.token else ""])) or "NONE")
-    server.serve_forever()
+    # The bridge is PID 1 of its container: without a handler the kernel ignores SIGTERM, and every
+    # stop waits for the whole grace period before the kill.
+    def stop(signum, frame):
+        raise SystemExit(0)
+
+    signal.signal(signal.SIGTERM, stop)
+    try:
+        server.serve_forever()
+    finally:
+        server.server_close()
 
 
 if __name__ == "__main__":
